@@ -1,6 +1,6 @@
 #Building and running Car simulator example
 
-mvn install
+       mvn install
 
 
         java -cp target/edu-carsim-1.0-SNAPSHOT.jar org.uengine.edu.oop.Simulator BMW
