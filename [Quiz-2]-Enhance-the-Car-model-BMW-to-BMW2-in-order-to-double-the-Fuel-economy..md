@@ -1,4 +1,4 @@
-java -cp target/edu-carsim-1.0-SNAPSHOT.jar org.uengine.edu.oop.carsim2.Simulator BMW2
+         java -cp target/edu-carsim-1.0-SNAPSHOT.jar org.uengine.edu.oop.carsim2.Simulator BMW2
         Car Model is BMW2
         0sec. speed is 0.0 and the fuel economy is Infinity
         1sec. speed is 20.0 and the fuel economy is 10.0
