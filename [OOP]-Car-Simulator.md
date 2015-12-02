@@ -19,3 +19,16 @@
 
 
         java -cp target/edu-carsim-1.0-SNAPSHOT.jar org.uengine.edu.oop.Simulator Benz
+
+        Car Model is Benz
+        0sec. speed is 0.0 and the fuel economy is Infinity
+        1sec. speed is 12.5 and the fuel economy is 16.0
+        2sec. speed is 25.0 and the fuel economy is 8.0
+        3sec. speed is 37.5 and the fuel economy is 5.333333333333333
+        4sec. speed is 50.0 and the fuel economy is 4.0
+        5sec. speed is 62.5 and the fuel economy is 3.2
+        6sec. speed is 75.0 and the fuel economy is 2.6666666666666665
+        7sec. speed is 87.5 and the fuel economy is 2.2857142857142856
+        8sec. speed is 100.0 and the fuel economy is 2.0
+        9sec. speed is 112.5 and the fuel economy is 1.7777777777777777
+
