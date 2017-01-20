@@ -146,3 +146,64 @@ public class WindowUI extends UI{
 
         ui.doUI();
 ```
+
+
+# Constructor-less version
+
+Remove the constructors of Logic and UI class for dynamic class loading
+```
+public class Logic {
+
+    DB db;
+        public DB getDb() {
+            return db;
+        }
+        public void setDb(DB db) {
+            this.db = db;
+        }
+
+    public String doLogic() {
+        Object result = getDb().save();
+
+        return result.toString();
+    }
+
+
+}
+
+public class UI {
+
+    private Logic logic;
+        public Logic getLogic() {
+            return logic;
+        }
+        public void setLogic(Logic logic) {
+            this.logic = logic;
+        }
+
+    public void doUI() {
+        System.out.println("결과값은 " + getLogic().doLogic() + "입니다.");
+    }
+
+
+}
+
+```
+
+and change the App.java to set the dependencies by setter not the constructor.
+```
+    public static void main(String... args){
+
+        //UI ui = new UI(new Logic(new DB()));
+
+        UI ui = new WindowUI();
+        Logic logic = new Logic();
+        DB db = new DB();
+
+        logic.setDb(db);
+        ui.setLogic(logic);
+
+        ui.doUI();
+
+    }
+```
