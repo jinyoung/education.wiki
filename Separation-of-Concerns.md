@@ -194,11 +194,10 @@ and change the App.java to set the dependencies by setter not the constructor.
 ```
     public static void main(String... args){
 
-        //UI ui = new UI(new Logic(new DB()));
+        UI ui = (UI) Class.forName("org.uengine.edu.oop.soc.ui."+ args[0]).newInstance();
+        Logic logic = new Logic();//(Logic) Class.forName("org.uengine.edu.oop.soc.logic." + args[1]).newInstance();
+        DB db = (DB) Class.forName("org.uengine.edu.oop.soc.db." + args[1]).newInstance();
 
-        UI ui = new WindowUI();
-        Logic logic = new Logic();
-        DB db = new DB();
 
         logic.setDb(db);
         ui.setLogic(logic);
@@ -206,4 +205,66 @@ and change the App.java to set the dependencies by setter not the constructor.
         ui.doUI();
 
     }
+```
+
+
+
+# Spring Version
+
+## SpringBanking.java
+```
+package org.uengine.edu.oop.soc.app;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.uengine.edu.oop.soc.db.DB;
+import org.uengine.edu.oop.soc.framework.Logic;
+import org.uengine.edu.oop.soc.ui.UI;
+import org.uengine.edu.oop.soc.ui.WindowUI;
+
+/**
+ * Created by uengine on 2017. 1. 20..
+ */
+public class SpringBanking {
+
+    public static void main(String... args){
+
+        ApplicationContext context = new ClassPathXmlApplicationContext("classpath:applicationContext.xml");
+
+
+        UI ui = context.getBean(UI.class);
+        Logic logic = context.getBean(Logic.class);
+        DB db = context.getBean(DB.class);
+
+        logic.setDb(db);
+        ui.setLogic(logic);
+
+        ui.doUI();
+
+    }
+
+}
+```
+
+## applicationContext.xml
+```
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+    <bean id="db" class="org.uengine.edu.oop.soc.db.OracleDB">
+    </bean>
+
+    <bean id="ui" class="org.uengine.edu.oop.soc.ui.UI">
+    </bean>
+
+    <bean id="logic" class="org.uengine.edu.oop.soc.framework.Logic">
+    </bean>
+
+
+</beans>
 ```
