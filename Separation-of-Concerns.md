@@ -97,3 +97,52 @@ public class DB {
 }
 
 ```
+
+
+# Window Version UI
+
+## WindowUI.java
+```
+package org.uengine.edu.oop.soc.ui;
+
+import org.uengine.edu.oop.soc.framework.Logic;
+import org.uengine.edu.oop.soc.framework.UI;
+
+import javax.swing.*;
+import java.awt.*;
+
+/**
+ * Created by uengine on 2017. 1. 20..
+ */
+public class WindowUI extends UI{
+
+    public WindowUI(Logic logic) {
+        super(logic);
+    }
+
+    @Override
+    public void doUI() {
+        JFrame jFrame = new JFrame();
+        jFrame.setTitle(getClass().getName());
+
+        JLabel label = new JLabel();
+        label.setText("결과는 " + getLogic().doLogic());
+
+        jFrame.setLayout(new BorderLayout());
+        jFrame.add(label);
+        jFrame.setSize(100,100);
+        jFrame.setVisible(true);
+
+
+    }
+}
+
+```
+
+## App.java will be:
+
+```
+        UI ui = new WindowUI(new Logic(new DB()));
+
+        ui.doUI();
+```
